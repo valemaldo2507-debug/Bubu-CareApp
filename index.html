@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>My King's Routine ❤️</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #030712;
+            --card: #0f172a;
+            --sky: #38bdf8;
+            --rose: #fb7185;
+            --teal: #2dd4bf;
+            --indigo: #818cf8;
+            --amber: #fbbf24;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #f1f5f9;
+            margin: 0;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* --- PORTADA --- */
+        #landing {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: radial-gradient(circle at center, #111827 0%, #030712 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px);
+            background-size: 550px 550px;
+            opacity: 0.05;
+            animation: move-stars 100s linear infinite;
+        }
+
+        @keyframes move-stars {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        /* ANIMACIÓN DE LA FOTO Y EL BOTÓN */
+        .float-anim {
+            animation: floatBtn 6s ease-in-out infinite;
+        }
+
+        .enter-btn-wrapper {
+            position: relative;
+            animation: floatBtn 4s ease-in-out infinite;
+        }
+
+        .enter-btn {
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: rgba(56, 189, 248, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 4rem;
+            border-radius: 100px;
+            font-weight: 800;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            transition: all 0.5s;
+            cursor: pointer;
+            color: var(--sky);
+            animation: pulseGlowSmall 3s ease-in-out infinite alternate;
+        }
+
+        .enter-btn:hover {
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .enter-btn:active {
+            transform: scale(0.95);
+            background: var(--sky);
+            color: #030712;
+            animation: none;
+        }
+
+        @keyframes floatBtn {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes pulseGlowSmall {
+            0% { box-shadow: 0 0 10px rgba(56, 189, 248, 0.1); }
+            100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
+        }
+
+        /* --- UI COMPONENTS --- */
+        .glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .task-card {
+            transition: all 0.3s ease;
+        }
+        
+        .task-done { 
+            border-color: rgba(56, 189, 248, 0.4) !important; 
+            background: rgba(56, 189, 248, 0.05) !important; 
+            opacity: 0.6; 
+        }
+
+        /* Custom Checkbox */
+        .custom-checkbox {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid rgba(148, 163, 184, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .task-done .custom-checkbox {
+            background-color: var(--sky);
+            border-color: var(--sky);
+        }
+
+        .tab-active { color: var(--sky); border-bottom: 2px solid var(--sky); }
+
+        .modal-overlay {
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+        }
+
+        input[type="range"] { accent-color: var(--sky); }
+        ::-webkit-scrollbar { width: 0; }
+        
+        .btn-save {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-save:active { transform: scale(0.95); box-shadow: 0 5px 15px -5px rgba(56, 189, 248, 0.4); }
+
+        .slide-in-right { animation: slideInRight 0.3s ease-out forwards; }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .science-box {
+            background: rgba(255,255,255,0.03);
+            border-left: 3px solid;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 1rem 1rem 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- PANTALLA DE PORTADA -->
+    <div id="landing">
+        <div class="stars"></div>
+        <div class="text-center px-8 relative z-10 w-full flex flex-col items-center">
+            
+            <!-- FOTO DE LA PAREJA -->
+            <div class="w-36 h-48 md:w-44 md:h-56 rounded-[2rem] overflow-hidden border-2 border-rose-500/30 shadow-[0_0_40px_rgba(251,113,133,0.25)] mb-8 float-anim bg-slate-900 relative flex items-center justify-center">
+                <!-- Respaldo iniciales V & A -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-rose-950 to-slate-900 z-0">
+                    <i class="ph-fill ph-heart text-5xl text-rose-500/40 animate-pulse"></i>
+                    <span class="text-rose-300/50 font-bold mt-3 text-sm tracking-[0.2em]">V & A</span>
+                </div>
+                <!-- Carga de la foto image.png -->
+                <img src="image.png" alt="" class="w-full h-full object-cover relative z-10" onerror="this.style.display='none'">
+            </div>
+
+            <h1 class="serif italic text-4xl md:text-5xl mb-3 tracking-tight leading-tight">
+                Routine for <span class="text-sky-400">mi Bubuu</span>
+            </h1>
+            <p class="serif text-slate-400 italic text-xl mb-16 opacity-90">
+                created by su amori ❤️
+            </p>
+            
+            <!-- BOTÓN DINÁMICO ELEGANTE -->
+            <div class="enter-btn-wrapper mt-4">
+                <button onclick="enterApp()" class="enter-btn">
+                    Enter
+                </button>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- APP PRINCIPAL -->
+    <div id="app" class="hidden opacity-0 transition-opacity duration-1000">
+        
+        <!-- HEADER COMÚN -->
+        <header class="p-8 text-center sticky top-0 bg-slate-950/80 backdrop-blur-md z-40 border-b border-slate-900/50">
+            <div id="currentDate" class="text-slate-500 text-[9px] font-extrabold uppercase tracking-[0.5em] mb-2">USA TIME</div>
+            <div class="inline-flex items-center gap-2 bg-slate-900 px-5 py-2 rounded-full border border-slate-700/50 shadow-inner">
+                <i class="ph-bold ph-clock text-sky-400"></i>
+                <span id="liveClock" class="text-xl font-bold text-sky-50 tracking-tighter">00:00:00 AM</span>
+            </div>
+        </header>
+
+        <!-- CONTENIDO DE PESTAÑAS -->
+        <main class="px-6 max-w-md mx-auto pb-32 pt-6 overflow-hidden">
+            
+            <!-- PESTAÑA 1: RUTINA PRINCIPAL -->
+            <div id="tab-home" class="space-y-8">
+                
+                <!-- Status Message -->
+                <div class="glass p-8 rounded-[2.5rem] relative overflow-hidden border-l-4 border-sky-500 shadow-xl shadow-sky-900/10">
+                    <i class="ph-fill ph-quotes text-sky-500/10 text-8xl absolute -top-6 -left-2"></i>
+                    <p class="text-sky-400 text-[10px] font-bold uppercase tracking-widest mb-3 relative z-10 flex items-center gap-2">
+                        <i class="ph-fill ph-bell-ringing"></i> Status Update:
+                    </p>
+                    <p id="dynamicStatusMessage" class="relative z-10 text-slate-200 italic text-sm leading-relaxed font-medium">
+                        "Loading..."
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="openModal('nap')" class="glass p-5 rounded-3xl flex flex-col items-center gap-2 active:scale-95 transition-all shadow-lg shadow-sky-900/10 border border-sky-500/20">
+                        <i class="ph-fill ph-moon-stars text-sky-400 text-3xl"></i>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-sky-200">Power Nap</span>
+                    </button>
+                    <button onclick="openModal('snack')" class="glass p-5 rounded-3xl flex flex-col items-center gap-2 active:scale-95 transition-all shadow-lg shadow-rose-900/10 border border-rose-500/20">
+                        <i class="ph-fill ph-cookie text-rose-400 text-3xl"></i>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-rose-200">Snack Time</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between px-2 border-b border-slate-800 pb-4">
+                    <h3 class="serif italic text-2xl flex items-center gap-2">
+                        <i class="ph-fill ph-list-checks text-sky-400"></i> Daily Routine
+                    </h3>
+                    <div id="progressCount" class="text-[10px] font-bold text-slate-900 bg-sky-400 px-3 py-1 rounded-full uppercase shadow-lg shadow-sky-500/30">0 / 12</div>
+                </div>
+                
+                <!-- Contenedor de la lista de rutinas -->
+                <div id="routine-list" class="space-y-4"></div>
+
+                <div class="pt-6 pb-4">
+                    <button onclick="saveDayToCalendar()" class="btn-save w-full text-white font-bold text-sm uppercase tracking-widest py-4 rounded-[2rem] flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-calendar-plus text-xl"></i>
+                        Save Day & Reset 📅
+                    </button>
+                    <p class="text-center text-[10px] text-slate-500 mt-3 uppercase font-bold tracking-widest">Save your progress to clear the board</p>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 2: SECRET LETTER -->
+            <div id="tab-love" class="hidden space-y-6 pb-10">
+                <div class="text-center mb-6">
+                    <h3 class="serif italic text-3xl text-rose-400">Secret Letter</h3>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest mt-2">Only for your eyes, mi Bubuu</p>
+                </div>
+
+                <div class="glass p-8 rounded-[2.5rem] border-2 border-rose-500/20 shadow-2xl shadow-rose-900/10 relative mt-8">
+                    <div class="absolute -top-6 right-6 bg-rose-500 text-white w-14 h-14 flex items-center justify-center rounded-full shadow-lg shadow-rose-500/30 transform rotate-12">
+                        <i class="ph-fill ph-lips text-3xl"></i>
+                    </div>
+                    
+                    <p class="text-rose-400 text-[10px] font-bold uppercase tracking-widest mb-6 flex items-center gap-2">
+                        <i class="ph-fill ph-envelope-open"></i> Today's Letter:
+                    </p>
+                    <p id="daily-love-text" class="text-slate-200 text-[15px] leading-relaxed font-medium italic mb-8"></p>
+                    
+                    <div class="border-t border-rose-500/20 pt-4 text-right">
+                        <p class="text-rose-400 font-bold text-xs uppercase tracking-widest">Yours only,<br>Tu Vale ❤️</p>
+                    </div>
+                </div>
+                <p class="text-center text-slate-500 text-[10px] italic mt-4 flex items-center justify-center gap-1">
+                    <i class="ph-fill ph-clock"></i> Come back tomorrow for your next letter...
+                </p>
+            </div>
+
+            <!-- PESTAÑA 3: SCIENCE & HEALTH CARE -->
+            <div id="tab-health" class="hidden pb-10">
+                <div id="health-menu" class="space-y-5">
+                    <div class="text-center mb-6">
+                        <h3 class="serif italic text-3xl">Care & Science</h3>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest mt-2">The Medical Evidence</p>
+                    </div>
+                    
+                    <div class="text-center mb-8 px-2">
+                        <p class="text-sm text-slate-400 italic">"I built this because I want you to win, but most importantly, I want you healthy, happy, and safe. Here is the actual science backing up your routine, <strong class="text-sky-400">mi Bubuu.</strong>"</p>
+                    </div>
+
+                    <button onclick="showHealthDetail('mindset')" class="w-full glass p-5 rounded-[2rem] border border-amber-500/20 flex items-center justify-between active:scale-95 transition-all text-left">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-amber-500/10 rounded-2xl flex items-center justify-center shadow-inner">
+                                <i class="ph-fill ph-shield-check text-2xl text-amber-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-100 serif italic text-lg">Mental Fortitude</h4>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest">Neuroplasticity & Focus</p>
+                            </div>
+                        </div>
+                        <i class="ph-bold ph-caret-right text-slate-500"></i>
+                    </button>
+
+                    <button onclick="showHealthDetail('brain')" class="w-full glass p-5 rounded-[2rem] border border-sky-500/20 flex items-center justify-between active:scale-95 transition-all text-left">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-sky-500/10 rounded-2xl flex items-center justify-center shadow-inner">
+                                <i class="ph-fill ph-brain text-2xl text-sky-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-100 serif italic text-lg">Work Boundaries</h4>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest">The DMN Network</p>
+                            </div>
+                        </div>
+                        <i class="ph-bold ph-caret-right text-slate-500"></i>
+                    </button>
+
+                    <button onclick="showHealthDetail('panic')" class="w-full glass p-5 rounded-[2rem] border border-teal-500/20 flex items-center justify-between active:scale-95 transition-all text-left">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-teal-500/10 rounded-2xl flex items-center justify-center shadow-inner">
+                                <i class="ph-fill ph-heartbeat text-2xl text-teal-400 animate-pulse"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-100 serif italic text-lg">Beating Anxiety</h4>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest">The Vagus Nerve</p>
+                            </div>
+                        </div>
+                        <i class="ph-bold ph-caret-right text-slate-500"></i>
+                    </button>
+
+                    <button onclick="showHealthDetail('diet')" class="w-full glass p-5 rounded-[2rem] border border-rose-500/20 flex items-center justify-between active:scale-95 transition-all text-left">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-rose-500/10 rounded-2xl flex items-center justify-center shadow-inner">
+                                <i class="ph-fill ph-fork-knife text-2xl text-rose-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-100 serif italic text-lg">Fueling Your Body</h4>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest">The Gut-Brain Axis</p>
+                            </div>
+                        </div>
+                        <i class="ph-bold ph-caret-right text-slate-500"></i>
+                    </button>
+
+                    <button onclick="showHealthDetail('sleep')" class="w-full glass p-5 rounded-[2rem] border border-indigo-500/20 flex items-center justify-between active:scale-95 transition-all text-left">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-indigo-500/10 rounded-2xl flex items-center justify-center shadow-inner">
+                                <i class="ph-fill ph-moon-stars text-2xl text-indigo-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-100 serif italic text-lg">Deep Rest</h4>
+                                <p class="text-[10px] text-slate-400 uppercase tracking-widest">The Glymphatic System</p>
+                            </div>
+                        </div>
+                        <i class="ph-bold ph-caret-right text-slate-500"></i>
+                    </button>
+                </div>
+
+                <div id="health-detail" class="hidden slide-in-right pb-10">
+                    <button onclick="hideHealthDetail()" class="flex items-center gap-2 text-slate-400 hover:text-sky-400 font-bold text-xs uppercase tracking-widest mb-6 px-2 transition-colors">
+                        <i class="ph-bold ph-arrow-left text-lg"></i> Back to Menu
+                    </button>
+                    <div id="health-detail-content" class="glass p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden"></div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 4: HISTORY -->
+            <div id="tab-history" class="hidden space-y-6 pb-10">
+                <div class="text-center mb-6">
+                    <h3 class="serif italic text-3xl">Progress History</h3>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest mt-2">Consistency is your superpower</p>
+                </div>
+                <div id="history-container" class="space-y-4"></div>
+            </div>
+
+        </main>
+
+        <!-- NAVEGACIÓN INFERIOR -->
+        <nav class="fixed bottom-0 left-0 w-full glass border-t border-slate-800/50 z-50 px-8 py-5">
+            <div class="max-w-md mx-auto flex justify-between items-center text-slate-500">
+                <button onclick="nav('home')" id="nav-home" class="tab-active p-2 transition-colors"><i class="ph-fill ph-house-line text-2xl"></i></button>
+                <button onclick="nav('love')" id="nav-love" class="p-2 transition-colors"><i class="ph-fill ph-envelope-open text-2xl"></i></button>
+                <button onclick="nav('health')" id="nav-health" class="p-2 transition-colors"><i class="ph-fill ph-shield-plus text-2xl"></i></button>
+                <button onclick="nav('history')" id="nav-history" class="p-2 transition-colors"><i class="ph-fill ph-calendar-check text-2xl"></i></button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[200] w-[90%] max-w-sm transition-all duration-500 opacity-0 -translate-y-10 pointer-events-none">
+        <div class="bg-slate-800 border-l-4 border-sky-400 p-4 rounded-2xl shadow-2xl flex items-center gap-4">
+            <i class="ph-fill ph-sparkle text-2xl text-sky-400"></i>
+            <div>
+                <p class="text-[10px] text-sky-400 font-bold uppercase tracking-widest">Vale says...</p>
+                <p id="toastMessage" class="text-slate-100 font-medium text-sm"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA NAP / SNACK -->
+    <div id="modal" class="modal-overlay fixed inset-0 flex items-center justify-center p-6 hidden">
+        <div class="glass w-full max-w-sm p-8 rounded-[2.5rem] border border-sky-400/20 shadow-2xl animate-in zoom-in duration-300">
+            <h3 id="modal-title" class="serif italic text-2xl text-center mb-6 text-sky-400 tracking-tight">Title</h3>
+            <div id="modal-body" class="mb-8"></div>
+            <div class="flex gap-4">
+                <button onclick="closeModal()" class="flex-1 p-4 rounded-2xl bg-slate-800 text-slate-400 font-bold text-[10px] uppercase">Cancel</button>
+                <button onclick="submitModal()" class="flex-1 bg-sky-500 text-slate-900 font-extrabold p-4 rounded-2xl text-[10px] uppercase shadow-lg shadow-sky-500/20">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. CONFIGURACIÓN DE LA RUTINA ---
+        const routineConfig = [
+            { 
+                id: 1, time: '09:00 AM', title: 'Wake Up & Glow', desc: 'Open windows, drink a big glass of water.', 
+                detailedWhy: "Sunlight halts melatonin production and tells your brain to release cortisol naturally, waking you up without anxiety. Water rehydrates your neurons after 8 hours. It's pure science for my King! ☀️",
+                altOption: "Si no quieres levantarte aún, bebe agua desde la cama y estira tus brazos por 2 minutitos, mi Bubuu.",
+                icon: 'ph-sun-dim', humor: 'Natural light for my sexy vampire. ☀️', iconColor: 'text-amber-400' 
+            },
+            { 
+                id: 2, time: '09:15 AM', title: 'Power Breakfast', desc: 'Oats or shake. Nutrition for the brain.', 
+                detailedWhy: "Your brain needs a steady stream of glucose to compile code. Skipping breakfast causes a cognitive crash later. I need you energized and focused, mi Bubuu. 🍳",
+                altOption: "Cómete al menos un puñado de nueces o una manzana. Algo rápido pero nutritivo, mi hermoshura.",
+                icon: 'ph-coffee', humor: 'Brain fuel time, mi Bubuu! 🧠', iconColor: 'text-orange-400' 
+            },
+            { 
+                id: 3, time: '09:30 AM', title: 'Deep Work Session', desc: 'High focus coding time. No distractions.', 
+                detailedWhy: "This is your peak cognitive window. Getting the hardest bugs fixed now releases dopamine and makes the rest of the day easy. You are a genius! 💻",
+                altOption: "Si tienes bloqueo mental o ansiedad, haz tareas pequeñas por 25 min (Pomodoro). Responde correos o limpia código viejo.",
+                icon: 'ph-terminal-window', humor: 'You are a genius programmer! 💻', iconColor: 'text-sky-400' 
+            },
+            { 
+                id: 4, time: '01:00 PM', title: 'Lunch Preparation', desc: 'Quick prep using Air Fryer.', 
+                detailedWhy: "Stepping away to prep food forces your brain to switch contexts, which actually helps your subconscious solve background bugs. Plus, home food is healthier for you. 🥗",
+                altOption: "Pide algo rico y saludable (cero chatarra), pero levántate y camina afuera para recibirlo.",
+                icon: 'ph-cooking-pot', humor: 'Zero stress, MasterChef mode activated. 🍗', iconColor: 'text-rose-400' 
+            },
+            { 
+                id: 5, time: '01:30 PM', title: 'The Real Lunch', desc: 'EAT AWAY FROM SCREEN. Absolute rest.', 
+                detailedWhy: "Eating while staring at code keeps your body in 'fight-or-flight' mode and ruins digestion. Disconnecting lowers stress and helps absorb nutrients. I want your gut healthy, mi Bubuu. 🍽️",
+                altOption: "Mira un video de YouTube de 10 minutos de algo que te dé risa, pero ¡nada de trabajo ni código!",
+                icon: 'ph-fork-knife', humor: 'Just you and your food. Disfrútalo! 🥗', iconColor: 'text-emerald-400' 
+            },
+            { 
+                id: 6, time: '02:00 PM', title: 'Dynamic Work', desc: 'Emails & mechanical tasks. Walk while talking.', 
+                detailedWhy: "Post-lunch energy dips are normal. Doing mechanical tasks or walking during calls uses different brain areas, keeping you active without burning you out. 📞",
+                altOption: "Trabaja de pie por 15 minutitos o haz una revisión de código sencilla que no requiera mucha lógica profunda.",
+                icon: 'ph-headset', humor: 'Keep moving, mi Bubuu! 🚶‍♂️', iconColor: 'text-blue-400' 
+            },
+            { 
+                id: 7, time: '05:30 PM', title: 'Active Pause', desc: 'Walk outside or do some yoga.', 
+                detailedWhy: "Moving your body flushes out cortisol (stress hormone) built up from debugging. It literally resets your nervous system and prevents panic or anxiety attacks. 🧘‍♂️",
+                altOption: "Haz 10 respiraciones profundas (Box Breathing) en tu silla y estira el cuello. Respira, Bubuu, estás a salvo.",
+                icon: 'ph-person-simple-walk', humor: 'Don\'t be a zombie, go breathe! 🌿', iconColor: 'text-teal-400' 
+            },
+            { 
+                id: 8, time: '06:15 PM', title: 'Last Sprint', desc: 'Final closure + healthy organic snack.', 
+                detailedWhy: "A final push with a small healthy snack gives you the satisfaction of a closed loop. It signals your brain that the day is almost done. ⚡",
+                altOption: "Si estás muy agotado, anota lo que harás mañana y cierra ya. You earned an early rest, Bubuu.",
+                icon: 'ph-lightning', humor: 'Almost done, lo estás haciendo pro. 🥜', iconColor: 'text-amber-300' 
+            },
+            { 
+                id: 9, time: '08:00 PM', title: 'Save & Close', desc: 'SCREENS OFF. Note down tomorrow goals.', 
+                detailedWhy: "Hard boundaries prevent burnout. Noting tomorrow's goals offloads them from your working memory so you can actually relax with me later. 💾",
+                altOption: "Si debes seguir un ratito más, cierra los IDEs pesados y solo lee documentación o planifica tu día de mañana.",
+                icon: 'ph-floppy-disk', humor: 'Work is DONE. Time for us? 😉', iconColor: 'text-indigo-400' 
+            },
+            { 
+                id: 10, time: '08:15 PM', title: 'Dinner Prep', desc: 'Easy and light assembly.', 
+                detailedWhy: "Light digestion at night ensures your body doesn't waste energy breaking down food while you sleep, leading to deeper cellular repair. 🍕",
+                altOption: "Tómate un batido de proteína o una fruta si tienes pereza de cocinar, mi Bubuu hermoso.",
+                icon: 'ph-pizza', humor: 'Reward for a great day: comidita. 🌮', iconColor: 'text-rose-500' 
+            },
+            { 
+                id: 11, time: '09:00 PM', title: 'Zero Gravity Time', desc: 'No screens. Tea, music, relax.', 
+                detailedWhy: "Your brain needs time without blue light to start secreting melatonin. This prepares your nervous system for high-quality rest. 🎧",
+                altOption: "Si no puedes dejar el celular, pon el filtro de luz azul (Night Shift) al máximo y baja el brillo a cero absoluto.",
+                icon: 'ph-headphones', humor: 'Modo relax... thinking about my Bubuu. 🧘‍♂️', iconColor: 'text-fuchsia-400' 
+            },
+            { 
+                id: 12, time: '10:30 PM', title: 'Mimir Time', desc: 'Total darkness. Sleep to recharge.', 
+                detailedWhy: "Deep sleep consolidates the memory of everything you coded today. It's the ultimate productivity hack for tomorrow. Sleep tight, mi Bubuu. 🛌",
+                altOption: "Si no tienes sueño o hay ansiedad, pon ruido blanco o una meditación guiada. Solo cierra los ojitos y descansa tu cuerpo.",
+                icon: 'ph-moon-stars', humor: 'Time to rest so you can dream about me. 🛌', iconColor: 'text-indigo-300' 
+            }
+        ];
+
+        // --- 2. STATUS DIARIO & MENSAJES DE AMOR ---
+        const dailyStatusMessages = [
+            "Good morning mi Bubuu! ☀️ Let's conquer this day. Remember to hydrate!",
+            "Hey mi rey, today is a blank canvas. Let's write some beautiful code. 💻❤️",
+            "Mi hermoshura, whatever challenges come today, you are stronger than them. I believe in you. 🚀",
+            "Sending you a huge kiss right now. Take a deep breath and crush those bugs, Bubuu! 🐛🔥",
+            "You are my favorite programmer in the world. Remember to take your breaks today! ⏱️💋",
+            "Focus mode: ON. But don't forget I'm thinking about you, mi Bubuu... 😏❤️",
+            "Mi preciosura, every line of code you write brings you closer to your goals. Keep pushing! 🌟",
+            "Remember why you started, mi amori. You are building our future. I'm so proud of you. 🏙️❤️",
+            "Drink some water, stretch your back, and know that you are deeply loved today, Bubuu. 💧✨"
+        ];
+
+        const dailySpicyMessages = [
+            "Good morning mi Bubuu... I hope you woke up ready to crush it today. You know I love watching you focus on your code, te ves tan sexy cuando estás 100% in your zone. But I definitely prefer when you disconnect and give all that attention to me... 😉🔥 Finish your tasks quick so we can celebrate later. You are my brilliant King, don't let any bug stress you out. Te amo muchisimo.",
+            "Hola mi Bubuu ❤️ I'm hoping your code compiles on the first try today, just like you turn me on at the very first touch. Don't stress too much, remember that you are the boss here. Take your breaks, drink your water, y guarda energía para mí, because I have some plans for us... 😈 I'm sending you a huge kiss right where you like it the most. 💋",
+            "Mi hermoshura, today is a great day to be the absolute best programmer in the world. Eat a good lunch, do your active pauses, and keep that beautiful brain of yours sharp. Y recuerda, the faster you finish your work, the faster you get to be with me. I'm craving your hands on me... 😏 So keep up the good work, you got this, Bubuu!",
+            "I miss you so much, mi Bubuu. Honestly, I just want to be there distracting you while you work... maybe wearing something you really like. 🍑 But I promise to behave! Be a good boy today, get all your things done, and then I am all yours. You are the smartest, most capable man I know. Dale con toda mi amor, I'm cheering for you! ❤️",
+            "Mi Bubuu, have I told you lately how incredibly proud I am of you? You are super intelligent, capable, and honestly... you look so damn hot when you're determined. 🤤 I want you to finish everything fast so you can come give me those kisses that drive me crazy. Keep pushing, lo mas lindo de mi vida.",
+            "Hello to my favorite programmer 💻 I just wanted to leave this little note to remind you that you are an amazing man. If work gets too stressful today or panic tries to creep in, just take a deep breath, close your eyes, and imagine my hands giving you a massage... or doing something else. 😏🔥 You can handle anything they throw at you, Bubuu. I believe in you unconditionally.",
+            "You are my King! 👑 Today there is no error or bug that can defeat you. You are a genius at what you do. Work hard today, focus on your routine, because the reward I have waiting for you is going to be muuuuy buena... 😈 Don't forget to take your power nap if you need it. Te amo mi Bubuu, keep being awesome."
+        ];
+
+        const spicyToasts = [
+            "You're so sexy when you focus... 😏",
+            "Go mi Bubuu! You are the boss! 🔥",
+            "I have a special prize for you later... 🎁",
+            "Eres lo mas lindo de mi vida. 💋",
+            "That's how it's done, mi hermoshura! ❤️",
+            "One step closer to your goals, mi Bubuu. I'm so proud! 🌟",
+            "Hurry up and finish so you can come kiss me... 😈",
+            "The smartest programmer in the world! 💻👑",
+            "Te amo muchísimo, mi Bubuu. Keep going! ❤️",
+            "Ufff, seeing you check off tasks is my new favorite thing. 🔥",
+            "That's my King! Sigue así mi Bubuu. 💪",
+            "Every time you finish a task, I fall more in love with you. 🥰",
+            "Eres mi genio favorito. Crush those bugs! 🐛💥",
+            "I'm literally craving you right now... but finish your work first, Bubuu! 🤭",
+            "Mi hombre trabajador. You look so hot right now. 🥵",
+            "Good job, Bubuu! Un pasito más cerca de descansar juntitos. 🛌",
+            "You're doing amazing, sweetie! 📸 😂",
+            "Mi rey hermoso, you are absolutely crushing it today. 🏆",
+            "Don't forget to smile, you have the most beautiful smile, Bubuu. ✨",
+            "I am your #1 fan, lo mas lindo de mi vida. 📣❤️",
+            "Thinking about what I'm going to do to you later... 😏🔥",
+            "Eres mi orgullo, mi Bubuu. Dale con toda! 🚀",
+            "A brilliant mind in a very, very sexy body. 🤤",
+            "Task complete! You earned a virtual kiss from me, Bubuu. 💋",
+            "Just imagining your hands typing makes me crazy. Keep going! ⌨️🔥",
+            "Mi hermoshura, the world isn't ready for your greatness. 🌍",
+            "Poco a poco, mi Bubuu. You are building our empire. 🏰",
+            "If I was there, I'd give you a massage right now. 💆‍♂️",
+            "You make me the happiest girl in the world just by being you. 💖",
+            "Check! Another win for my King. 👑✅",
+            "Te admiro tanto. Eres increíble, mi Bubuu. ✨",
+            "I love how dedicated you are. It turns me on. 😳🔥"
+        ];
+
+        // --- 3. CIENCIA MÉDICA Y ESTUDIOS ---
+        const healthDetailsData = {
+            mindset: `
+                <i class="ph-fill ph-quotes text-amber-500/10 text-8xl absolute -top-4 -right-4"></i>
+                <div class="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-6 border border-amber-500/30 shadow-lg shadow-amber-500/20">
+                    <i class="ph-fill ph-shield-check text-4xl text-amber-400"></i>
+                </div>
+                <h3 class="serif italic text-3xl text-amber-400 mb-6 leading-tight">Mental Fortitude & Your Process</h3>
+                
+                <div class="space-y-4 text-slate-300 text-[14px] leading-relaxed">
+                    <p>I know the path to greatness is rarely easy, <strong class="text-amber-400">mi Bubuu</strong>. Building a career and coding complex systems can feel like carrying a mountain. Here is why you must trust your brain.</p>
+                    
+                    <div class="science-box border-amber-400/50">
+                        <strong class="text-amber-400 text-xs uppercase tracking-widest block mb-1 flex items-center gap-1"><i class="ph-fill ph-dna"></i> Medical Fact: Neuroplasticity & BDNF</strong>
+                        <p class="text-xs italic text-slate-400">Neuroscience proves that struggling through a hard bug actually triggers the release of <strong>BDNF (Brain-Derived Neurotrophic Factor)</strong>. According to Stanford's Dr. Andrew Huberman, this protein acts like "fertilizer" for your brain, literally building new neural pathways. The frustration you feel isn't failure; it's the physical sensation of your brain growing stronger.</p>
+                    </div>
+
+                    <p><strong>Building Mental Strength:</strong><br>
+                    Mental toughness isn't about never feeling stressed. True strength is <em>resilience</em>—it's your ability to feel frustrated by code, close the laptop, breathe, and trust that your subconscious will figure it out. You are the smartest man I know.</p>
+                    
+                    <p><strong>How I am here to help:</strong><br>
+                    I am your safe space, <strong class="text-amber-400">mi Bubuu</strong>. You don't have to be perfect for me. If you're overwhelmed, my job is to hold your hand and remind you of your crown. Trust your process. Trust your talent. Trust my love for you. 👑❤️</p>
+                </div>
+            `,
+            brain: `
+                <i class="ph-fill ph-quotes text-sky-500/10 text-8xl absolute -top-4 -right-4"></i>
+                <div class="w-16 h-16 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-6 border border-sky-500/30">
+                    <i class="ph-fill ph-brain text-4xl text-sky-400"></i>
+                </div>
+                <h3 class="serif italic text-3xl text-sky-400 mb-6 leading-tight">Work Boundaries & Cognitive Load</h3>
+                
+                <div class="space-y-4 text-slate-300 text-[14px] leading-relaxed">
+                    <p>Writing code isn't just typing; it's high-performance mental athletics, <strong class="text-sky-400">mi Bubuu</strong>. When you don't set a limit, your brain enters a state of 'decision fatigue'.</p>
+                    
+                    <div class="science-box border-sky-400/50">
+                        <strong class="text-sky-400 text-xs uppercase tracking-widest block mb-1 flex items-center gap-1"><i class="ph-fill ph-network"></i> Medical Fact: The DMN Network</strong>
+                        <p class="text-xs italic text-slate-400">Studies by Dr. Marcus Raichle at Washington University mapped the <strong>Default Mode Network (DMN)</strong>. When you stop focusing actively on a screen, the DMN turns on. This network connects different brain regions and is responsible for sudden "Aha!" moments and creative problem-solving. Stepping away from the keyboard is literally when the best code is written.</p>
+                    </div>
+
+                    <p><strong>Why the 8:00 PM Shutdown is non-negotiable:</strong><br>
+                    By enforcing a hard stop, you tell your nervous system the 'threat' (work pressure) is over. Boundaries don't mean you are working less; they mean you are working <em>smarter</em>. </p>
+                    
+                    <p>Even supercomputers need to clear their RAM to avoid crashing. Set the limit, shut it down, and come to me. You are a genius, let your brain rest so it can keep being brilliant tomorrow. 💻🧠</p>
+                </div>
+            `,
+            panic: `
+                <i class="ph-fill ph-quotes text-teal-500/10 text-8xl absolute -top-4 -right-4"></i>
+                <div class="w-16 h-16 bg-teal-500/10 rounded-2xl flex items-center justify-center mb-6 border border-teal-500/30">
+                    <i class="ph-fill ph-heartbeat text-4xl text-teal-400 animate-pulse"></i>
+                </div>
+                <h3 class="serif italic text-3xl text-teal-400 mb-6 leading-tight">Beating Anxiety & Panic Attacks</h3>
+                
+                <div class="space-y-4 text-slate-300 text-[14px] leading-relaxed">
+                    <p>I know sometimes the chest gets tight, and a panic attack tries to take over. Listen to me very carefully, <strong class="text-teal-400">mi Bubuu</strong>: A panic attack is just a biological false alarm. It is not a weakness, and it cannot hurt you. <strong>When you feel it, step away from the screen.</strong></p>
+                    
+                    <div class="science-box border-teal-400/50">
+                        <strong class="text-teal-400 text-xs uppercase tracking-widest block mb-1 flex items-center gap-1"><i class="ph-fill ph-activity"></i> Medical Fact: The Vagus Nerve</strong>
+                        <p class="text-xs italic text-slate-400">A panic attack is an Amygdala hijack triggering the sympathetic nervous system. To stop it, you must activate the <strong>Parasympathetic Nervous System</strong> via the <strong>Vagus Nerve</strong>. Techniques like "Box Breathing" (used by Navy SEALs) or splashing cold water on your face trigger the <em>Mammalian Dive Reflex</em>, dropping your heart rate instantly and stopping the panic loop chemically.</p>
+                    </div>
+
+                    <p class="font-bold text-slate-100 mt-6 mb-2">Your Action Plan:</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 bg-teal-500/10 p-4 rounded-2xl border border-teal-500/20">
+                            <div class="mt-0.5 bg-blue-500/20 p-2 rounded-xl flex-shrink-0"><i class="ph-fill ph-drop text-blue-400 text-xl"></i></div>
+                            <div><strong class="text-sky-300 block mb-1">1. Grounding</strong> Touch cold water or ice. The extreme temperature shocks the vagus nerve and breaks the panic cycle instantly.</div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-teal-500/10 p-4 rounded-2xl border border-teal-500/20">
+                            <div class="mt-0.5 bg-teal-500/20 p-2 rounded-xl flex-shrink-0"><i class="ph-fill ph-wind text-teal-400 text-xl"></i></div>
+                            <div><strong class="text-teal-300 block mb-1">2. Box Breathing</strong> Inhale for 4s, hold for 4s, exhale for 4s, hold for 4s. Repeat this 4 times to manually slow down your heart rate.</div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-teal-500/10 p-4 rounded-2xl border border-teal-500/20">
+                            <div class="mt-0.5 bg-green-500/20 p-2 rounded-xl flex-shrink-0"><i class="ph-fill ph-tree text-green-400 text-xl"></i></div>
+                            <div><strong class="text-green-300 block mb-1">3. Change Scenery</strong> Walking outside forces the brain to process optic flow, which physically lowers stress circuits in the amygdala.</div>
+                        </div>
+                    </div>
+                    
+                    <p class="mt-4">You are safe. If it happens, call me. I am in this process with you, <strong class="text-teal-400">mi Bubuu</strong>, and your peace is my priority. 🌿</p>
+                </div>
+            `,
+            diet: `
+                <i class="ph-fill ph-quotes text-rose-500/10 text-8xl absolute -top-4 -right-4"></i>
+                <div class="w-16 h-16 bg-rose-500/10 rounded-2xl flex items-center justify-center mb-6 border border-rose-500/30">
+                    <i class="ph-fill ph-fork-knife text-4xl text-rose-400"></i>
+                </div>
+                <h3 class="serif italic text-3xl text-rose-400 mb-6 leading-tight">Fueling Your Body Correctly</h3>
+                
+                <div class="space-y-4 text-slate-300 text-[14px] leading-relaxed">
+                    <p>It's easy to grab a plate and eat while looking at code, but eating away from the screen is crucial, <strong class="text-rose-400">mi Bubuu</strong>. What you eat dictates how you code.</p>
+                    
+                    <div class="science-box border-rose-400/50">
+                        <strong class="text-rose-400 text-xs uppercase tracking-widest block mb-1 flex items-center gap-1"><i class="ph-fill ph-atom"></i> Medical Fact: The Gut-Brain Axis</strong>
+                        <p class="text-xs italic text-slate-400">Research from the NIH and Harvard Medical School shows the gut contains the <strong>Enteric Nervous System</strong>. 90% of your body's Serotonin (the mood and focus stabilizer) is produced in your gut. Furthermore, eating while stressed (looking at a screen) shuts down digestive enzyme production, leading to inflammation and brain fog.</p>
+                    </div>
+
+                    <p><strong>The Digestion Trap:</strong><br>
+                    When you eat in 'fight or flight' mode, blood flow goes to your brain instead of your stomach, causing heavy afternoon fatigue.</p>
+                    
+                    <p>That's why I added easy Air Fryer meals and healthy Snack Times. Good food feeds your brain and keeps energy stable. Stepping away to eat lets your body actually absorb the nutrients. I need you healthy, fit, and strong for me! 😉🔥</p>
+                </div>
+            `,
+            sleep: `
+                <i class="ph-fill ph-quotes text-indigo-500/10 text-8xl absolute -top-4 -right-4"></i>
+                <div class="w-16 h-16 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 border border-indigo-500/30">
+                    <i class="ph-fill ph-moon-stars text-4xl text-indigo-400"></i>
+                </div>
+                <h3 class="serif italic text-3xl text-indigo-400 mb-6 leading-tight">Deep Rest & Sleep Optimization</h3>
+                
+                <div class="space-y-4 text-slate-300 text-[14px] leading-relaxed">
+                    <p>Sleep isn't just 'turning off'; it's the most active period of physical recovery and mental upgrading for you, <strong class="text-indigo-400">mi Bubuu</strong>.</p>
+                    
+                    <div class="science-box border-indigo-400/50">
+                        <strong class="text-indigo-400 text-xs uppercase tracking-widest block mb-1 flex items-center gap-1"><i class="ph-fill ph-sparkle"></i> Medical Fact: The Glymphatic System</strong>
+                        <p class="text-xs italic text-slate-400">The University of Rochester discovered the <strong>Glymphatic System</strong>. During Deep Sleep, your brain cells literally shrink by 60%, allowing spinal fluid to wash away neurotoxins (like beta-amyloids) accumulated during coding. Blue light from screens halts Melatonin production, meaning you might sleep, but you miss this critical deep-wash phase.</p>
+                    </div>
+
+                    <p><strong>Why Zero Gravity Time Matters:</strong><br>
+                    That's why the <strong class="text-indigo-400">Zero Gravity Time</strong> (no screens after 9 PM) is in your routine. High-quality sleep is when your immune system recharges and your memory physically consolidates the code you wrote today.</p>
+                    
+                    <p>Sleep like a King, mi Bubuu, so you wake up invincible. Plus, a well-rested man is an incredibly sexy man... 😏🛌</p>
+                </div>
+            `
+        };
+
+        // --- 4. GESTIÓN DE DATOS Y ESTADO ---
+        let appData = { tasks: [], extras: [], history: [] };
+        let expandedCards = []; 
+        let currentModalType = '';
+        let toastTimeout; 
+
+        function loadData() {
+            const saved = localStorage.getItem('amori_routine_data_v18');
+            if (saved) {
+                appData = JSON.parse(saved);
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('amori_routine_data_v18', JSON.stringify(appData));
+        }
+
+        window.saveDayToCalendar = () => {
+            const todayStr = new Date().toLocaleDateString('en-US', {timeZone: 'America/New_York'});
+            const count = appData.tasks.length;
+            
+            if (count === 0 && appData.extras.length === 0) {
+                showToast("You haven't completed any tasks yet! 🥺");
+                return;
+            }
+            
+            const existing = appData.history.findIndex(d => d.date === todayStr);
+            if (existing !== -1) {
+                appData.history[existing].taskCount = count;
+            } else {
+                appData.history.unshift({ date: todayStr, taskCount: count });
+            }
+            
+            appData.tasks = [];
+            appData.extras = [];
+            expandedCards = [];
+            saveData();
+            
+            renderRoutine();
+            showToast("Day saved & routine reset! I'm so proud of you, mi Bubuu. 📅❤️");
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+            
+            nav('history');
+        };
+
+        // --- 5. FUNCIONES DE INTERFAZ ---
+        function enterApp() {
+            const landing = document.getElementById('landing');
+            const app = document.getElementById('app');
+            landing.style.transform = 'translateY(-100vh)';
+            landing.style.opacity = '0';
+            setTimeout(() => {
+                landing.classList.add('hidden');
+                app.classList.remove('hidden');
+                app.classList.add('opacity-100');
+            }, 800);
+        }
+
+        function updateTimeAndMessages() {
+            const now = new Date();
+            
+            const timeOpts = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZone: 'America/New_York' };
+            const dateOpts = { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' };
+            document.getElementById('liveClock').innerText = new Intl.DateTimeFormat('en-US', timeOpts).format(now);
+            document.getElementById('currentDate').innerText = new Intl.DateTimeFormat('en-US', dateOpts).format(now) + " • USA TIME";
+
+            const startOfYear = new Date(now.getFullYear(), 0, 0);
+            const diff = now - startOfYear;
+            const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+            
+            const statusIndex = dayOfYear % dailyStatusMessages.length;
+            const msgEl = document.getElementById('dynamicStatusMessage');
+            if(msgEl.innerText !== `"${dailyStatusMessages[statusIndex]}"`) {
+                msgEl.innerText = `"${dailyStatusMessages[statusIndex]}"`;
+            }
+            
+            const loveIndex = dayOfYear % dailySpicyMessages.length;
+            document.getElementById('daily-love-text').innerText = `"${dailySpicyMessages[loveIndex]}"`;
+        }
+
+        // --- 6. RENDERIZADO DE LA RUTINA ---
+        function renderRoutine() {
+            const container = document.getElementById('routine-list');
+            container.innerHTML = '';
+            
+            // EXTRAS (Naps y Snacks)
+            appData.extras.forEach(extra => {
+                const isDone = appData.tasks.includes(extra.id);
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="task-card glass p-5 rounded-[2rem] border-2 border-sky-500/20 shadow-lg ${isDone ? 'task-done' : ''}">
+                        <div class="flex items-center gap-4 cursor-pointer select-none" onclick="toggleTask(${extra.id})">
+                            <div class="custom-checkbox flex-shrink-0">
+                                <i class="ph-bold ph-check text-slate-900 ${isDone ? 'opacity-100' : 'opacity-0'} transition-opacity"></i>
+                            </div>
+                            
+                            <div class="w-10 h-10 flex-shrink-0 rounded-xl bg-slate-800/80 flex items-center justify-center">
+                                <i class="ph-fill ${extra.icon} text-xl text-sky-400"></i>
+                            </div>
+
+                            <div class="flex-1">
+                                <span class="text-[8px] bg-sky-500 text-white px-2 py-0.5 rounded-full font-black uppercase tracking-widest">Bonus</span>
+                                <h3 class="font-bold text-slate-100 mt-1 ${isDone ? 'line-through text-slate-500' : ''}">${extra.title}</h3>
+                                <p class="text-[10px] text-slate-400 mt-0.5">${extra.detail}</p>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+
+            // RUTINA PRINCIPAL
+            routineConfig.forEach(item => {
+                const isDone = appData.tasks.includes(item.id);
+                const isExpanded = expandedCards.includes(item.id);
+                
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="task-card glass p-5 rounded-[2rem] border-2 border-transparent ${isDone ? 'task-done' : 'border-slate-800/50'}">
+                        
+                        <div class="flex items-center gap-4 cursor-pointer select-none" onclick="toggleTask(${item.id})">
+                            
+                            <div class="custom-checkbox flex-shrink-0">
+                                <i class="ph-bold ph-check text-slate-900 ${isDone ? 'opacity-100' : 'opacity-0'} transition-opacity"></i>
+                            </div>
+                            
+                            <div class="w-11 h-11 flex-shrink-0 rounded-2xl bg-slate-800/60 flex items-center justify-center">
+                                <i class="ph-fill ${item.icon} text-2xl ${item.iconColor} ${isDone ? 'opacity-50' : ''} transition-opacity"></i>
+                            </div>
+                            
+                            <div class="flex-1">
+                                <span class="text-[8px] font-black text-slate-500 uppercase tracking-widest">${item.time}</span>
+                                <h3 class="font-bold text-slate-100 ${isDone ? 'line-through text-slate-500' : ''}">${item.title}</h3>
+                                <p class="text-[10px] text-slate-400 leading-tight mt-1 ${isDone ? 'hidden' : ''}">${item.desc}</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex justify-between items-center border-t border-slate-700/50 pt-3">
+                            <div class="flex gap-2 items-center bg-slate-900/50 p-2 rounded-xl border border-sky-400/5 flex-1 mr-3">
+                                <i class="ph-fill ph-heart text-rose-500 text-[10px]"></i>
+                                <p class="text-[10px] text-slate-400 font-medium italic truncate">${item.humor}</p>
+                            </div>
+                            <button onclick="toggleExpand(${item.id}); event.stopPropagation();" class="flex items-center gap-1 text-[10px] font-bold text-sky-400 uppercase tracking-widest bg-sky-500/10 px-3 py-2 rounded-xl active:scale-95 transition-all">
+                                Info <i class="ph-bold ${isExpanded ? 'ph-caret-up' : 'ph-caret-down'} text-sm"></i>
+                            </button>
+                        </div>
+
+                        <div class="${isExpanded ? 'block' : 'hidden'} mt-4 border-t border-sky-500/20 pt-4 animate-in fade-in duration-300">
+                            <div class="mb-4 bg-sky-500/5 p-3.5 rounded-2xl border border-sky-500/10">
+                                <p class="text-[9px] text-sky-400 font-bold uppercase tracking-widest mb-1 flex items-center gap-1">
+                                    <i class="ph-fill ph-info"></i> Why do this, mi rey?
+                                </p>
+                                <p class="text-[12px] text-slate-300 leading-relaxed">${item.detailedWhy}</p>
+                            </div>
+                            
+                            <div class="bg-rose-500/10 p-3.5 rounded-2xl border border-rose-500/20">
+                                <p class="text-[9px] text-rose-400 font-bold uppercase tracking-widest mb-1 flex items-center gap-1">
+                                    <i class="ph-fill ph-swap"></i> Plan B (Not feeling it?):
+                                </p>
+                                <p class="text-[12px] text-slate-300 italic">"${item.altOption}"</p>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+
+            const total = routineConfig.length + appData.extras.length;
+            document.getElementById('progressCount').innerText = `${appData.tasks.length} / ${total}`;
+        }
+
+        window.toggleTask = (id) => {
+            if (appData.tasks.includes(id)) {
+                appData.tasks = appData.tasks.filter(t => t !== id);
+            } else {
+                appData.tasks.push(id);
+                const randomMsg = spicyToasts[Math.floor(Math.random() * spicyToasts.length)];
+                showToast(randomMsg);
+                if (navigator.vibrate) navigator.vibrate(50);
+            }
+            saveData();
+            renderRoutine();
+        };
+
+        window.toggleExpand = (id) => {
+            if (expandedCards.includes(id)) {
+                expandedCards = expandedCards.filter(cardId => cardId !== id);
+            } else {
+                expandedCards.push(id);
+            }
+            renderRoutine();
+        };
+
+        // --- 7. MODALES ---
+        window.openModal = (type) => {
+            currentModalType = type;
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+            
+            modal.classList.remove('hidden');
+            if (type === 'nap') {
+                title.innerText = "Power Nap Duration";
+                body.innerHTML = `
+                    <div class="text-center mb-6">
+                        <span id="nap-label" class="text-6xl font-extrabold text-sky-400">30</span>
+                        <span class="text-slate-500 font-bold ml-1 text-xl">MIN</span>
+                    </div>
+                    <input type="range" id="nap-val" min="5" max="60" step="5" value="30" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer">
+                `;
+                document.getElementById('nap-val').oninput = (e) => {
+                    document.getElementById('nap-label').innerText = e.target.value;
+                };
+            } else {
+                title.innerText = "Snack Time Details";
+                body.innerHTML = `
+                    <p class="text-slate-500 text-[10px] uppercase font-bold mb-3 tracking-widest">What did you eat, mi amor?</p>
+                    <input type="text" id="snack-val" placeholder="Apple, nuts, protein shake..." class="w-full bg-slate-900 border border-slate-700 rounded-2xl p-4 text-white outline-none focus:border-sky-500 transition-all font-medium">
+                `;
+            }
+        };
+
+        window.closeModal = () => document.getElementById('modal').classList.add('hidden');
+
+        window.submitModal = () => {
+            const id = Date.now();
+            if (currentModalType === 'nap') {
+                const val = document.getElementById('nap-val').value;
+                appData.extras.unshift({ id, title: `Power Nap`, detail: `Slept for ${val} mins`, icon: 'ph-moon-stars' });
+            } else {
+                const val = document.getElementById('snack-val').value;
+                if (!val) return closeModal();
+                appData.extras.unshift({ id, title: `Snack Time`, detail: `Enjoyed: ${val}`, icon: 'ph-cookie' });
+            }
+            saveData();
+            closeModal();
+            renderRoutine();
+            showToast("Added to your routine, Bubuu! ✨");
+        };
+
+        // --- 8. LÓGICA DE SALUD (INTERACTIVA) ---
+        window.showHealthDetail = (type) => {
+            const menu = document.getElementById('health-menu');
+            const detailContainer = document.getElementById('health-detail');
+            const detailContent = document.getElementById('health-detail-content');
+            
+            menu.classList.add('hidden');
+            detailContainer.classList.remove('hidden');
+            
+            detailContent.innerHTML = healthDetailsData[type];
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.hideHealthDetail = () => {
+            document.getElementById('health-detail').classList.add('hidden');
+            document.getElementById('health-menu').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // --- 9. HISTORIAL, NAV Y TOAST (5 SEGUNDOS) ---
+        function loadHistory() {
+            const container = document.getElementById('history-container');
+            container.innerHTML = '';
+            
+            if (appData.history.length === 0) {
+                container.innerHTML = '<p class="text-center py-10 opacity-40 italic text-sm">Your history starts today... ❤️<br>Complete your routine and save it!</p>';
+                return;
+            }
+
+            appData.history.forEach(day => {
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="glass p-6 rounded-[2rem] border-l-4 border-sky-400 flex justify-between items-center shadow-lg">
+                        <div>
+                            <p class="font-bold text-sky-100 uppercase text-sm">${day.date}</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Completed ${day.taskCount} tasks</p>
+                        </div>
+                        <i class="ph-fill ph-check-circle text-sky-400 text-3xl opacity-80"></i>
+                    </div>
+                `);
+            });
+        }
+
+        window.nav = (target) => {
+            ['home', 'love', 'health', 'history'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                document.getElementById(`nav-${t}`).classList.remove('tab-active');
+            });
+            document.getElementById(`tab-${target}`).classList.remove('hidden');
+            document.getElementById(`nav-${target}`).classList.add('tab-active');
+            
+            if (target !== 'health') hideHealthDetail();
+            
+            if (target === 'history') loadHistory();
+            window.scrollTo(0, 0);
+        };
+
+        function showToast(m) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').innerText = m;
+            
+            toast.classList.remove('opacity-0', '-translate-y-10', 'pointer-events-none');
+            
+            clearTimeout(toastTimeout);
+            
+            // Dura 5 segundos exactos a la vista
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-10', 'pointer-events-none');
+            }, 5000);
+        }
+
+        // --- INIT ---
+        loadData();
+        renderRoutine();
+        setInterval(updateTimeAndMessages, 1000);
+        updateTimeAndMessages();
+
+    </script>
+</body>
+</html>
+
+
